@@ -1,0 +1,167 @@
+dialog {
+  border: none;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  background-color: purple;
+  width: 88% ;
+  max-width: 1024px;
+  height: 60%;
+  animation: aparecer 0.5s ease forwards;
+  position: relative;
+}
+
+dialog h2 {
+    color: rgba(236, 177, 236, 0.85);
+    font-size: 2.8rem;
+    transform: scaleX(1.15);
+    margin-left: 13.5%;
+}
+
+dialog #modalEventos {
+    color: rgb(251, 217, 251);
+    font-size: 1.6rem;
+    margin-left: 4%;
+}
+
+#btnCerrar {
+    font-family: 'Mukta', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 5px;
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: transparent;  
+    border: none;             
+    color: rgb(255, 194, 255); 
+    font-size: 2.2rem;         
+    cursor: pointer;
+    transition: color 0.3s, transform 0.2s;
+    outline: none;
+}
+
+#btnCerrar:hover {
+    color: rgb(255, 39, 255);
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body{
+    background-color: #101010;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+}
+
+
+#calendar{
+    background-color: #101010;
+    border-radius: 10px;
+    width: 75%;
+    height: 900px;
+    display: grid;
+    align-items:end;
+    justify-items: center;
+    padding-bottom: 20px;
+}
+
+#calendar h1{
+    color: white;
+    transform: scaleY(1.6);
+    font-size: 4.8rem;
+    line-height: 0.4;
+    margin-left: 5%;
+}
+
+#fecha {
+    margin-right: 3%;
+    margin-left: 1%;
+    display: flex;
+    justify-content: space-between;
+    width: 95%;
+}
+
+#fecha #year {
+    margin-top: 3%;
+    font-size: 1.8rem;
+    color:rgb(225, 225, 225);
+}
+
+#principal{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 0 0 0 0;
+    width: 94%;
+    height: 580px;
+    border-radius: 3%;
+    border: black;
+    background-color: rgb(70, 70, 70);
+    align-items:center;
+    justify-items: center;
+}
+
+.btndia{
+    font-family: 'Mukta', system-ui, sans-serif;
+    color: rgb(201, 201, 201);
+    font-size: 3rem;
+    font-weight: bold;
+    aspect-ratio: 4 / 3;
+    border-radius: 50%;
+    width: 70%;
+    display: flex;
+    align-items: center;
+    justify-content:end;
+    cursor: pointer;
+    border: 2px solid  rgba(70, 70, 70, 0);
+    background-color:  rgba(70, 70, 70, 0);
+    transition: background 0.3s, color 0.3s;
+}
+
+.btndia:hover {
+    background-color:  rgba(70, 70, 70, 0.090);;
+    color: black;
+}
+
+.botones {    
+    display: flex;
+    justify-content: end; 
+    gap: 40px;               
+    width: 100%;
+    padding: 20px 0;
+    margin-right: 4%;
+}
+
+.botones button {
+    background: transparent;  
+    border: none;             
+    color: rgb(220, 220, 220); 
+    font-size: 2.2rem;         
+    cursor: pointer;
+    transition: color 0.3s, transform 0.2s;
+    outline: none;
+}
+
+.botones button:hover {
+    color: rgba(255, 255, 255, 1); 
+    transform: scale(1.1);         
+}
+
+.botones button:active {
+    transform: scale(0.9);
+}
+
+.dia-vacio {
+    aspect-ratio: 1 / 1; /* Mantener la proporción circular si la usas */
+    width: 70%;          /* El mismo ancho que .btndia */
+    background: transparent;
+    pointer-events: none; /* Para que no se pueda hacer clic ni tengan hover */
+}

@@ -1,0 +1,43 @@
+/* Estilos generales para todos los contenedores de juegos */
+.Game-1, .Game-2, .Game-3, .Game-4 {
+    display: flex;            /* Activamos flexbox */
+    align-items: center;      /* Centrado vertical */
+    justify-content: center;   /* Centrado horizontal */
+    height: 190px;            /* Altura fija para todos */
+    border-radius: 8px;       /* Bordes redondeados para un look más moderno */
+    transition: all 0.3s ease; /* Suaviza cualquier cambio (hover) */
+    cursor: pointer;          /* Indica que se puede hacer clic */
+}
+
+/* Estilo para los links dentro de los juegos */
+.main-index a {
+    text-decoration: none;    /* Quita el subrayado azul */
+    color: inherit;           /* Hereda el color definido en el padre (Game-X) */
+    font-family: 'Mukta', sans-serif; /* Tu tipografía original */
+    font-size: 1.8rem;        /* Un tamaño de letra más llamativo */
+    font-weight: bold;
+    width: 100%;              /* Hace que todo el cuadro sea clicleable */
+    height: 100%;
+    display: flex;            /* Centramos el texto también dentro del <a> */
+    align-items: center;
+    justify-content: center;
+}
+
+.header-left a {
+    text-decoration: none;
+    color: inherit;
+    font-family: 'Mukta', sans-serif; /* Tu tipografía original */
+}
+
+/* --- EFECTO HOVER --- */
+.Game-1:hover, .Game-2:hover, .Game-3:hover, .Game-4:hover {
+    transform: scale(1.03);   /* Se agranda ligeramente */
+    filter: brightness(1.1);  /* Brilla un poco más */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2); /* Sombra elegante */
+}
+
+/* Tus colores específicos (sin repetir el centrado) */
+.Game-1 { background-color: blue; color: rgb(205, 205, 235); }
+.Game-2 { background-color: crimson; color: rgb(236, 169, 182); }
+.Game-3 { background-color: black; color: white; }
+.Game-4 { background-color: chartreuse; color: black; }

@@ -1,0 +1,70 @@
+.content {
+    color: rgb(214, 240, 183);
+    font-size: 1.4rem;
+    padding-right: 132px;
+    padding-left: 132px;
+    padding-bottom: 10px;
+    padding-top: 10px;
+}
+
+.Presentation p {
+    text-align: justify; /* Distribuye el texto de borde a borde */
+    
+    /* Opcional pero recomendado para evitar huecos feos: */
+    text-justify: inter-word; 
+    hyphens: auto; /* Corta palabras con guiones si es necesario (en navegadores modernos) */
+    
+    line-height: 1.6; /* Un poquito de aire entre líneas para que no se canse la vista */
+}
+
+body {
+    background-color: black;
+}
+
+
+/* 1. El contenedor padre */
+.colaboradores {
+    display: flex;
+    gap: 80px;            /* Espacio entre las tarjetas */
+    justify-content: center; 
+    width: 100%;          /* Aseguramos que use todo el ancho disponible */
+    padding-top: 25px;
+    padding-bottom: 20px;
+}
+
+/* 2. Cada bloque (Imagen + Texto) */
+.photo {
+    /* Calculamos el 33% menos el espacio del gap para que entren 3 exactas */
+    flex: 0 1 calc(33.33% - 20px); 
+    min-width: 200px;     /* Evita que se hagan demasiado pequeñas */
+    text-align: center;    /* CENTRA EL TEXTO debajo de la imagen */
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column; /* Alinea imagen y texto en vertical */
+    align-items: center;    /* Centra la imagen horizontalmente */
+}
+
+/* 3. Estilos de la imagen */
+.photo img {
+    width: 100%;          /* Que ocupe el ancho de su contenedor (.photo) */
+    max-width: 320px;     /* Limitamos su tamaño máximo */
+    height: 320px;        /* Altura fija para que todas sean iguales */
+    object-fit: cover;    /* Evita que la foto se deforme al recortarla */
+    border-radius: 15px;  /* Bordes redondeados */
+    margin-bottom: 15px;  /* Separación con el texto de abajo */
+}
+
+a {
+    color: inherit;          /* Hereda el color del texto que lo rodea */
+    text-decoration: none;   /* Quita el subrayado azul */
+    font-family: inherit;    /* Asegura que use la misma tipografía */
+    font-weight: inherit;    /* Mantiene el grosor de la letra */
+}
+
+/* Es buena práctica añadir un efecto cuando pases el mouse 
+   para que el usuario sepa que es un link */
+a:hover {
+    text-decoration: underline; /* Aparece el subrayado solo al pasar el mouse */
+    opacity: 0.8;               /* Se aclara un poquito */
+    transition: 0.3s;           /* Suaviza el cambio */
+}

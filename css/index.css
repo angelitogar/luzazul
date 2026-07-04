@@ -1,0 +1,62 @@
+/* === CONTENIDO PRINCIPAL Y CARRUSEL === */
+.content {
+    padding: 24px;
+    background-color: #101010;
+    color:white;
+}
+
+/* OJO: Cambié .slider por .art para coincidir con tu HTML anterior */
+.art {
+    width: 100%;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.track {
+    display: flex;
+    width: max-content;
+    /* CORREGIDO: Usar 'linear' es mejor para scrolls infinitos */
+    animation: scroll 20s linear infinite; 
+}
+
+.track img {
+    width: auto; /* Ancho fijo para control, o usa porcentajes */
+    height: 800px;
+    object-fit: cover;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+@keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+
+/* === 📱 MEDIA QUERIES (RESPONSIVIDAD) === */
+/* Esto hace que se vea bien en celulares */
+@media (max-width: 768px) {
+    .header-inner {
+        flex-direction: column; /* Apila los elementos verticalmente */
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .header-images {
+        width: 100%;
+        grid-template-columns: repeat(2, 1fr); /* Solo 2 columnas en móvil */
+        height: auto;
+    }
+    
+    .image-item {
+        height: 80px; /* Altura más pequeña en móvil */
+    }
+
+    .header-slider {
+        display: none; /* Ocultamos los corazones en móvil para ahorrar espacio */
+    }
+    
+    .logo {
+        width: 80px;
+    }
+}

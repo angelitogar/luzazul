@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Metadatos básicos -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Hojas de estilo -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/gato.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="images/logob.png">
+
+    <!-- JavaScript -->
+    <script type="module"  src="js/gato.js" defer></script>
+
+    <title>Luz Azul</title>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+        <div class="header-inner">
+
+            <!-- Logo y título -->
+            <div class="header-left">
+                <a href="index.html">
+                    <img src="images/logob.png" class="logo" alt="Logo de la Revista">
+                </a>
+                <a href="index.html">
+                    <h1>GATO</h1>
+                </a>
+            </div>
+
+            <!-- Navegación principal con imágenes -->
+            <nav class="header-images">
+
+                <div class="image-item">
+                    <img src="images/Maradona.jpg" alt="Noticias sobre Maradona">
+                    <a href="index.html" class="nav-item">Revista</a>
+                </div>
+
+                <div class="image-item">
+                    <img src="images/1000069094.jpg" alt="Archivo histórico">
+                    <a href="crosswordindex.html" class="nav-item">Crossword</a>
+                </div>
+
+                <div class="image-item">
+                    <img src="images/Bonsai.jpg" alt="Sección de Arte">
+                    <a href="words.html" class="nav-item">Words</a>
+                </div>
+
+                <div class="image-item">
+                    <img src="images/cute-dogs.jpg" alt="Categorías generales">
+                    <a href="numbers.html" class="nav-item">Numbers</a>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+    <!-- =============== FIN HEADER =============== -->
+
+
+    <!-- ================= JUEGO ================= -->
+    <div class="layout-juego">
+
+        <!-- Grid principal del juego -->
+        <div class="contenedor-grid">
+
+            <div class="celdauno"></div>
+
+            <!-- Fila de íconos -->
+
+            <div class="celda">
+            </div>
+
+            <div class="celda">
+            </div>
+
+            <div class="celda">
+            </div>
+
+            <div class="celda">
+            </div>
+
+            <!-- Entradas de texto -->
+            <div class="celda">
+                <input type="text" class="input-celda" data-pos="0">
+            </div>
+
+            <div class="celda">
+                <input type="text" class="input-celda" data-pos="1" >
+            </div>
+            
+            <div class="celda">
+                <input type="text" class="input-celda" data-pos="2" >
+            </div>
+
+            <div class="celda">
+            </div>
+
+            <div class="celda">
+                <input type="text" class="input-celda" data-pos="3">
+            </div>
+
+            <div class="celda">
+                <input type="text" class="input-celda" data-pos="4">
+            </div>
+
+            <div class="celda">
+                <input type="text" class="input-celda" data-pos="5">
+            </div>
+
+            <!-- Ícono adicional -->
+            <div class="celda">
+            </div>
+
+            <div class="celda">
+                <input type="text" class="input-celda" data-pos="6">
+            </div>
+
+            <div class="celda">
+                <input type="text" class="input-celda" data-pos="7">
+            </div>
+
+            <div class="celda">
+                <input type="text" class="input-celda" data-pos="8">
+            </div>
+
+        </div>
+
+    <!-- PANEL LATERAL -->
+    <div class="panel-lateral">
+
+        <div class="info-grupo">
+            <div class="dato">
+                <span class="etiqueta">TIEMPO</span>
+                <span class="valor" id="tiempo">00:00</span>
+            </div>
+            
+            <div class="dato">
+                <span class="etiqueta">PUNTAJE</span>
+               <span class="valor" id="puntaje">0</span>
+           </div>
+        
+        <div class="acciones-grupo">
+            <button id="hintbtn" class="btn-accion">Pista</button>
+            <button id="pausebtn" class="btn-accion">Pausa</button>
+            <button id="reloadbtn" class="btn-accion btn-reiniciar">Jugar de nuevo</button>
+        </div>
+
+        </div>
+        
+        <div id="players"></div>
+
+    </div>
+
+    </div>
+    <!-- =============== FIN JUEGO =============== -->
+
+
+    <dialog id="WinModal">
+        <button id="close">x</button>
+        <h2 id="modalFelicitación">¡Has ganado, Felicidades!</h2>
+        <div id="modalCuerpo">
+            Has resuelto el gato en un tiempo de: <span id="timerWin"></span>
+        </div>
+        <button id="btnAgain">Volver a jugar</button>
+    </dialog>
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <a href="aboutus.html">About us</a>
+        <a href="aboutus.html">Contact</a>
+    </footer>
+    <!-- =============== FIN FOOTER =============== -->
+    
+
+</body>
+</html>

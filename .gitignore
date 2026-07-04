@@ -1,0 +1,14 @@
+# Linux
+*~
+
+# VSCode
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Node (si algún día lo usas)
+node_modules/
+
+.DS_Store

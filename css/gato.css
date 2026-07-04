@@ -1,0 +1,345 @@
+/* =========================
+   CONTENEDOR DEL TABLERO
+   ========================= */
+.contenedor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 160px);
+    gap: 8px;
+    margin-bottom: 40px;
+    width: 664px;
+
+}
+
+
+/* =========================
+   CELDA UNIVERSAL
+   ========================= */
+.celda {
+    display: flex;                /* Centrado total del contenido */
+    align-items: center;
+    justify-content: center;
+    
+    border: 2px solid #333;
+    border-radius: 4px;
+    background-color: white;
+    
+    font-family: 'Mukta', sans-serif;
+    font-weight: bold;
+    
+    overflow: hidden;             /* Evita que imágenes sobresalgan */
+    transition: all 0.2s ease;
+}    
+
+.celda-correcta {
+    background-color: #4CAF50; /* verde */
+    border: 2px solid #2e7d32;
+    pointer-events: none;
+}
+
+.nombre-acertado {
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    display: block;
+}
+
+/* Animación de sacudida */
+@keyframes sacudida {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-8px); }
+    100% { transform: translateX(0); }
+}
+
+.celda-error {
+    background-color: #f44336 !important; /* Rojo */
+    border: 2px solid #b71c1c;
+    animation: sacudida 0.3s linear; /* Dura 0.3 segundos */
+    transition: background-color 0.5s ease;
+}
+
+
+/* =========================
+   INPUT DENTRO DE CELDA
+   ========================= */
+.input-celda {
+    width: 80%;
+    height: 80%;
+
+    border: none;                 /* Se usa el borde de la celda */
+    outline: none;
+    background: transparent;
+
+    text-align: center;
+    font-size: 1rem;
+    font-family: inherit;
+}    
+
+
+/* =========================
+   IMAGEN DENTRO DE CELDA
+   ========================= */
+.img-celda {
+    max-width: 90%;               /* No toca los bordes */
+    max-height: 90%;
+    object-fit: contain;          /* Mantiene proporción */
+}    
+
+
+/* =========================
+   EFECTO HOVER DE CELDA
+   ========================= */
+.celda:hover {
+    border-color: crimson;
+    background-color: #fff5f6;
+    transform: scale(1.05);
+}    
+
+
+/* =========================
+   CELDA VACÍA (ESQUINA)
+   ========================= */
+.celdauno {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid rgb(101, 55, 252);
+    border-radius: 4px;
+    background-color: rgb(101, 55, 252);
+
+    font-family: 'Mukta', sans-serif;
+    font-weight: bold;
+
+    overflow: hidden;
+}    
+
+
+/* =========================
+   LAYOUT GENERAL DEL JUEGO
+   ========================= */
+.layout-juego {
+    display: flex;
+    justify-content: center;      /* Centra todo el conjunto */
+    align-items: flex-start;      /* Alinea arriba */
+
+    gap: 40px;                    /* Espacio tablero / panel */
+    margin-top: 50px;
+
+    font-family: 'Mukta', sans-serif;
+}    
+
+
+/* =========================
+   PANEL LATERAL
+   ========================= */
+.panel-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 200px;
+    padding: 10px;
+    background-color: transparent;
+
+}    
+
+.info-grupo{
+        border: 2px solid #333;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+        padding: 10px;
+
+}        
+
+/* 1. Estilos del contenedor (La parte importante para la posición) */
+.players {
+    display: flex;           /* Activa el modelo Flexbox */
+    flex-direction: column;  /* Apila los elementos verticalmente (columna) */
+    gap: 0px;               /* Espacio entre cada botón */
+    align-items: center;     /* Centra los botones horizontalmente */
+    margin-top: 5px;        /* Un poco de espacio arriba del todo */
+}
+
+/* 2. Estilos visuales de los botones */
+.btn-player {
+    padding: 12px 24px;      /* Espacio interno para que sean grandes */
+    width: 200px;            /* Ancho fijo para que se vean uniformes */
+    font-size: 16px;         /* Tamaño de letra legible */
+    cursor: pointer;         /* Manito al pasar el mouse */
+    background-color: white; /* Color de fondo (ejemplo azul) */
+    color: black;            /* Color del texto */
+    border: none;            /* Quitar borde por defecto */
+    border-radius: 1px;      /* Bordes redondeados */
+    transition: background 0.3s; /* Suavizar el cambio de color al pasar el mouse */
+}
+
+.btn-player:hover {
+    background-color: #333;
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+
+/* =========================
+   INFORMACIÓN (TIEMPO / PUNTAJE)
+   ========================= */
+.dato {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+.etiqueta {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #666;
+}
+
+.valor {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #333;
+}
+
+
+/* =========================
+   BOTONES
+   ========================= */
+.acciones-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-accion {
+    padding: 10px;
+
+    border: 2px solid #333;
+    border-radius: 4px;
+    background-color: white;
+
+    font-family: 'Mukta', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.btn-accion:hover {
+    background-color: #333;
+    color: white;
+}
+
+
+/* =========================
+   BOTÓN ESPECIAL: REINICIAR
+   ========================= */
+.btn-reiniciar {
+    margin-top: 10px;
+
+    background-color: crimson;
+    color: white;
+    border-color: crimson;
+}
+
+.btn-reiniciar:hover {
+    background-color: #a00d2d;
+    border-color: #a00d2d;
+}
+
+body{
+    background-color: rgb(101, 55, 252);
+}
+
+/* Estilos para el fondo del Modal */
+#WinModal {
+   border: none;
+    border-radius: 12px;
+    padding: 2rem;
+    background-color: #2c3e50;
+    color: white;
+    width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+    position: relative;
+}
+#WinModal[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* Esto asegura que se centre en la pantalla */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+}
+/* El pseudo-elemento para oscurecer el fondo de la web */
+#WinModal::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(3px); /* Efecto de desenfoque opcional */
+}
+
+#modalFelicitación {
+    margin-top: 0;
+    color: #f1c40f; /* Dorado para destacar */
+}
+
+#modalCuerpo {
+    font-size: 1.1rem;
+    margin-bottom: 40px; /* Espacio para que los botones no tapen el texto */
+}
+
+/* Estilo base para ambos botones */
+#close, #btnAgain {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    position: absolute; /* Usamos absoluto para fijarlos en las esquinas */
+    bottom: 15px;
+}
+
+#close:hover, #btnAgain:hover {
+    background: white;
+    color: #2c3e50;
+}
+
+/* Posicionamiento específico */
+#close {
+    left: 15px; /* Esquina inferior izquierda */
+    border-color: #e74c3c; /* Un toque rojo para cerrar */
+    color: #e74c3c;
+}
+
+#close:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+#btnAgain {
+    right: 15px; /* Esquina inferior derecha */
+}
+
+/* Asegurar que el diálogo se comporte bien al abrirse */
+#WinModal[open] {
+    display: flex;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

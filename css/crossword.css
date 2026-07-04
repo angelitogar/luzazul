@@ -1,0 +1,206 @@
+/* =========================
+   CONTENEDOR DEL TABLERO
+   ========================= */
+#tablero {
+    display: grid;
+    grid-template-columns: repeat(17, 1fr);
+    grid-template-rows: repeat(17, 37px);
+    gap: 2px;
+    margin-bottom: 40px;
+    width: 664px;
+
+}
+
+
+/* =========================
+   CELDA UNIVERSAL
+   ========================= */
+.celda {
+    position: relative;           /* <--- CRUCIAL: Ancla el texto de la esquina */
+    display: flex;                
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #333;
+    border-radius: 1px;
+    background-color: white;
+
+    font-family: 'Mukta', sans-serif;
+    overflow: hidden;             
+    transition: all 0.2s ease;
+}
+
+
+/* =========================
+   INPUT DENTRO DE CELDA
+   ========================= */
+.input-celda {
+    width: 80%;
+    height: 80%;
+
+    border: none;                 /* Se usa el borde de la celda */
+    outline: none;
+    background: transparent;
+
+    text-align: center;
+    font-size: 1.5rem;
+    font-family: inherit;
+    font-weight: 400;
+
+    z-index: 5;
+    background: transparent;
+}
+
+
+
+/* =========================
+   EFECTO HOVER DE CELDA
+   ========================= */
+.celda:hover {
+    border-color: crimson;
+    background-color: #fff5f6;
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   CELDA VACÍA (ESQUINA)
+   ========================= */
+.celdauno {
+    display: flex;                /* Centrado total del contenido */
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid black;
+    border-radius: 1px;
+    background-color: black;
+
+    font-family: 'Mukta', sans-serif;
+
+    overflow: hidden;             /* Evita que imágenes sobresalgan */
+}
+
+
+/* =========================
+   LAYOUT GENERAL DEL JUEGO
+   ========================= */
+.layout-juego {
+    display: flex;
+    justify-content: center;      /* Centra todo el conjunto */
+    align-items: flex-start;      /* Alinea arriba */
+
+    gap: 40px;                    /* Espacio tablero / panel */
+    margin-top: 50px;
+
+    font-family: 'Mukta', sans-serif;
+}
+
+
+/* =========================
+   PANEL LATERAL
+   ========================= */
+.panel-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 200px;
+    padding: 10px;
+
+    background-color: #f9f9f9;
+    border: 2px solid #333;
+    border-radius: 8px;
+}
+
+
+/* =========================
+   INFORMACIÓN (TIEMPO / PUNTAJE)
+   ========================= */
+.dato {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+.etiqueta {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #666;
+}
+
+.valor {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #333;
+}
+
+
+/* =========================
+   BOTONES
+   ========================= */
+.acciones-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-accion {
+    padding: 10px;
+
+    border: 2px solid #333;
+    border-radius: 4px;
+    background-color: white;
+
+    font-family: 'Mukta', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.btn-accion:hover {
+    background-color: #333;
+    color: white;
+}
+.indicedepalabras {
+    position: absolute;
+    top: 2px;    
+    left: 3px;  
+    
+    font-size: 1rem; /* Un poco más pequeño para que no estorbe */
+    color: rgba(0, 0, 0, 0.7); /* Gris semitransparente */
+    font-weight: bold;
+    line-height: 1;
+    
+    /* Asegura que el texto siempre esté visible sobre el fondo blanco */
+    z-index: 10; 
+    
+    /* Evita interferencias con el mouse */
+    pointer-events: none; 
+    user-select: none;
+}
+
+
+/* =========================
+   BOTÓN ESPECIAL: REINICIAR
+   ========================= */
+.btn-reiniciar {
+    margin-top: 10px;
+
+    background-color: crimson;
+    color: white;
+    border-color: crimson;
+}
+
+.btn-reiniciar:hover {
+    background-color: #a00d2d;
+    border-color: #a00d2d;
+}
+
+body{
+            background-image: linear-gradient(black, rgb(58, 54, 54));
+}

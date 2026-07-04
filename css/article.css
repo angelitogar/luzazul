@@ -1,0 +1,147 @@
+.titulo {
+    background-image: url("../images/music_title.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    min-height: 120px;
+    align-content: center;
+    font-size: 1.4rem;
+    text-shadow: 1px 1px 2px black;
+}
+
+/* Contenedor principal al 100% */
+.contenedor-articulo {
+    width: 100%;
+    display: flex;
+    flex-direction: column; /* Alinea las secciones una debajo de otra */
+}
+
+/* Cada sección configurada como flex */
+.seccion-rococo {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 50vh; /* Altura mínima para que se note el efecto al scrollear */
+    padding: 20px 30px;
+    box-sizing: border-box; /* Asegura que el padding no rompa el 100% de ancho */
+    background: linear-gradient(to right, #000000, #8b0000);
+    color: white;
+    border-bottom: 1px solid #ddd;
+    font-size: 1.5rem;
+}    
+
+/* El elemento que se queda "pegado" al leer */
+.seccion-rococo h2 {
+    position: sticky;
+    top: 0; /* Se queda pegado al borde superior de la ventana */
+    background: linear-gradient(to right, #000000, #8b0000);
+    margin: 0;
+    padding: 15px 15px;
+    font-size: 2.1rem;
+    z-index: 10; /* Asegura que el título pase por encima del texto */
+}
+
+.seccion-catoypaco {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 50vh; /* Altura mínima para que se note el efecto al scrollear */
+    padding: 25px 30px;
+    box-sizing: border-box; /* Asegura que el padding no rompa el 100% de ancho */
+    background: radial-gradient(#0A2E61, #4274bb);
+    color: white;
+    border-bottom: 1px solid #ddd;
+    font-size: 1.5rem;
+    
+}    
+
+/* El elemento que se queda "pegado" al leer */
+.seccion-catoypaco h2 {
+    position: sticky;
+    top: 0; /* Se queda pegado al borde superior de la ventana */
+    background-color: transparent;
+    background-image: url('../images/catoypaco.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: left;
+    min-height: 32px;    
+    margin: 0;
+    padding: 15px 15px;
+    z-index: 10; /* Asegura que el título pase por encima del texto */
+}
+
+
+.contenedor-doscolumnas-catoypaco {
+    padding: 25px 50px;
+    display: flex;
+    gap: 50px;
+    align-items: flex-start; /* Alinea al borde superior */
+}    
+
+.contenedor-doscolumnas-catoypaco img {
+    width: auto; /* La imagen toma el 40% del ancho */
+    height: 510px;
+}    
+
+.seccion-catoypaco img{
+    max-height: 460px;
+    width: auto;
+    padding: 50px 40px 10px 40px;
+}
+
+.contenedor-doscolumnas {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start; /* Alinea al borde superior */
+}    
+
+.contenedor-doscolumnas img {
+    width: 45%; /* La imagen toma el 40% del ancho */
+    height: auto;
+}    
+
+.bloque-texto {
+    width: 55%; /* El texto toma el resto */
+    display: flex;
+    flex-direction: column; /* Pone un párrafo debajo del otro */
+    gap: 15px;
+    padding-left: 40px;
+}    
+
+/* Opcional: El título principal también puede ser sticky */
+h1 {
+    position: sticky;
+    top: 0;
+    background-color: transparent;
+    color: white;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    z-index: 20; /* Prioridad máxima */
+}
+
+.seccion-disco {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.contenedor-listas {
+    display: flex; /* Activa el modo columnas */
+    gap: 20px;     /* Espacio de separación entre las dos columnas */
+    width: 100%;
+}
+
+.lista-canciones {
+    flex: 1;       /* Hace que ambas columnas midan exactamente lo mismo (50% cada una) */
+    list-style: none; /* Quita los puntos de la lista (opcional) */
+    padding: 0;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.lista-canciones li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee; /* Una línea sutil entre canciones */
+    font-family: sans-serif;
+}

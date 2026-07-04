@@ -1,0 +1,85 @@
+body {
+    background-color: aliceblue;
+}
+
+.layout-juego {
+    display: flex;
+    width: 98%;
+    height: 800px;
+    border: 4px solid black;
+    background-color: white;
+    margin: 10px;
+}
+
+.contenedor{
+    display: flex;
+    width: 49%;
+    height: auto;
+    border: 3px solid red;
+    background-color: beige;
+    border-radius: 4px;
+    margin: 12px 6px 12px 12px;
+}
+
+.poema{
+    display: flex;
+    width: 49%;
+    height: auto;
+    border: 3px solid red;
+    background-color: beige;
+    border-radius: 4px;
+    margin: 12px 12px 12px 6px;
+}
+
+.contenedor-titulo {
+    display: flex;         
+    align-items: center;   
+    gap: 30px;             
+    justify-content: center;
+}
+
+.btn-accion{
+    color: white;
+    font-size: medium;
+    background-color: red;
+    border: 2px solid red;
+    border-radius: 15px;
+}
+
+dialog{
+    border-radius: 10px;
+    border: 2px solid gray;
+    background-color: rgb(225, 230, 231);
+}
+
+.btn-ok{
+    border-radius: 4px;
+}
+
+#contenedor-letras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+    justify-content: center;
+}
+
+.btn-letra {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.btn-letra:hover {
+    background-color: #e0e0e0;
+}
+
+.btn-letra.seleccionada {
+    background-color: #ff4081; /* Color resaltado */
+    color: white;
+}
