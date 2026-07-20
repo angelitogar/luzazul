@@ -1,40 +1,66 @@
-/* === CONTENIDO PRINCIPAL Y CARRUSEL === */
 .content {
     padding: 24px;
     background-color: #101010;
     color:white;
 }
 
-/* OJO: Cambié .slider por .art para coincidir con tu HTML anterior */
 .art {
     width: 100%;
     overflow: hidden;
     margin-top: 20px;
 }
 
+.image-container {
+    position: relative;
+    flex-shrink: 0;
+    margin-right: 20px;
+}
+
+.image-container img {
+    display: block;
+    width: auto;
+    height: 800px;
+    object-fit: cover;
+}
+
+.image-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 15px;
+
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+
+    font-size: 36px;
+    font-weight: bold;
+
+    box-sizing: border-box;
+}
+
 .track {
     display: flex;
     width: max-content;
-    /* CORREGIDO: Usar 'linear' es mejor para scrolls infinitos */
     animation: scroll 20s linear infinite; 
 }
 
 .track img {
-    width: auto; /* Ancho fijo para control, o usa porcentajes */
+    width: auto;
     height: 800px;
     object-fit: cover;
     margin-right: 20px;
     flex-shrink: 0;
 }
 
-@keyframes scroll {
+@keyframes scroll { 
     from { transform: translateX(0); }
     to   { transform: translateX(-50%); }
 }
 
 
 /* === 📱 MEDIA QUERIES (RESPONSIVIDAD) === */
-/* Esto hace que se vea bien en celulares */
 @media (max-width: 768px) {
     .header-inner {
         flex-direction: column; /* Apila los elementos verticalmente */
